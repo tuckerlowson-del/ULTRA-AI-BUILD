@@ -53,3 +53,12 @@ jobs:
             desktop/dist-installer/*.blockmap
           if-no-files-found: error
           retention-days: 30
+      - name: Publish Windows installer to the shared multi-platform release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: one-brain-${{ github.sha }}
+          name: "ONE BRAIN Multi-platform build ${{ github.sha }}"
+          target_commitish: ${{ github.sha }}
+          prerelease: false
+          files: |
+            desktop/dist-installer/*.exe
