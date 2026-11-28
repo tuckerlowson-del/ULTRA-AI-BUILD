@@ -50,7 +50,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="one-brain-macos-${{ github.run_number }}"
-          gh release create "$TAG" desktop/dist-installer/*.dmg desktop/dist-installer/*.zip \
+          mapfile -d '' ASSETS < <(find dist-installer -maxdepth 1 -type f \\( -name '*.dmg' -o -name '*.zip' \\) -print0)
+          if [ ${#ASSETS[@]} -eq 0 ]; then
+            echo "No macOS installer assets found"
+            exit 1
+          fi
+          gh release create "$TAG" "${ASSETS[@]}" \
             --title "ONE BRAIN macOS 0.7.${{ github.run_number }}" \
             --notes "Official ONE BRAIN macOS build for Apple Silicon and Intel. Build ${{ github.run_number }}." \
             --latest=false
