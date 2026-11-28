@@ -45,18 +45,13 @@ jobs:
             desktop/dist-installer/*.zip
           if-no-files-found: error
           retention-days: 30
-      - name: Publish permanent GitHub release downloads
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG="one-brain-macos-${{ github.run_number }}"
-          shopt -s nullglob
-          ASSETS=(dist-installer/*.dmg dist-installer/*.zip)
-          if [ ${#ASSETS[@]} -eq 0 ]; then
-            echo "No macOS installer assets found"
-            exit 1
-          fi
-          gh release create "$TAG" "${ASSETS[@]}" \
-            --title "ONE BRAIN macOS 0.7.${{ github.run_number }}" \
-            --notes "Official ONE BRAIN macOS build for Apple Silicon and Intel. Build ${{ github.run_number }}." \
-            --latest=false
+      - name: Publish macOS installers to the shared multi-platform release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: one-brain-${{ github.sha }}
+          name: "ONE BRAIN Multi-platform build ${{ github.sha }}"
+          target_commitish: ${{ github.sha }}
+          prerelease: false
+          files: |
+            desktop/dist-installer/*.dmg
+            desktop/dist-installer/*.zip
