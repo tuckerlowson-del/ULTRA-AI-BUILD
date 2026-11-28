@@ -145,12 +145,24 @@ jobs:
       - name: Name signed Android APK
         if: env.ANDROID_KEYSTORE_BASE64 != '' && env.ANDROID_KEYSTORE_PASSWORD != '' && env.ANDROID_KEY_ALIAS != '' && env.ANDROID_KEY_PASSWORD != ''
         run: cp android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/ONE-BRAIN-ANDROID-v${{ steps.appversion.outputs.version }}.apk
-      - name: Publish signed Android release
+      - name: Publish signed Android APK to the shared multi-platform release
         if: env.ANDROID_KEYSTORE_BASE64 != '' && env.ANDROID_KEYSTORE_PASSWORD != '' && env.ANDROID_KEY_ALIAS != '' && env.ANDROID_KEY_PASSWORD != ''
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-v${{ steps.appversion.outputs.version }}
-          name: ONE BRAIN Android v${{ steps.appversion.outputs.version }}
+          tag_name: one-brain-${{ github.sha }}
+          name: "ONE BRAIN Multi-platform build ${{ github.sha }}"
           target_commitish: ${{ github.sha }}
-          prerelease: true
+          prerelease: false
           files: desktop/android/app/build/outputs/apk/release/ONE-BRAIN-ANDROID-v${{ steps.appversion.outputs.version }}.apk
+      - name: Name unsigned Android APK for public download
+        if: env.ANDROID_KEYSTORE_BASE64 == '' || env.ANDROID_KEYSTORE_PASSWORD == '' || env.ANDROID_KEY_ALIAS == '' || env.ANDROID_KEY_PASSWORD == ''
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/ONE-BRAIN-ANDROID-UNSIGNED-TEST-v${{ steps.appversion.outputs.version }}.apk
+      - name: Publish unsigned Android test APK to the shared multi-platform release
+        if: env.ANDROID_KEYSTORE_BASE64 == '' || env.ANDROID_KEYSTORE_PASSWORD == '' || env.ANDROID_KEY_ALIAS == '' || env.ANDROID_KEY_PASSWORD == ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: one-brain-${{ github.sha }}
+          name: "ONE BRAIN Multi-platform build ${{ github.sha }}"
+          target_commitish: ${{ github.sha }}
+          prerelease: false
+          files: desktop/android/app/build/outputs/apk/debug/ONE-BRAIN-ANDROID-UNSIGNED-TEST-v${{ steps.appversion.outputs.version }}.apk
