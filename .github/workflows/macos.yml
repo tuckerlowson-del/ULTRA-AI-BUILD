@@ -45,3 +45,12 @@ jobs:
             desktop/dist-installer/*.zip
           if-no-files-found: error
           retention-days: 30
+      - name: Publish permanent GitHub release downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="one-brain-macos-${{ github.run_number }}"
+          gh release create "$TAG" desktop/dist-installer/*.dmg desktop/dist-installer/*.zip \
+            --title "ONE BRAIN macOS 0.7.${{ github.run_number }}" \
+            --notes "Official ONE BRAIN macOS build for Apple Silicon and Intel. Build ${{ github.run_number }}." \
+            --latest=false
