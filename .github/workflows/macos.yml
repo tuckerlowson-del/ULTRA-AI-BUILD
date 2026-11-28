@@ -50,7 +50,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="one-brain-macos-${{ github.run_number }}"
-          mapfile -d '' ASSETS < <(find dist-installer -maxdepth 1 -type f \\( -name '*.dmg' -o -name '*.zip' \\) -print0)
+          shopt -s nullglob
+          ASSETS=(dist-installer/*.dmg dist-installer/*.zip)
           if [ ${#ASSETS[@]} -eq 0 ]; then
             echo "No macOS installer assets found"
             exit 1
