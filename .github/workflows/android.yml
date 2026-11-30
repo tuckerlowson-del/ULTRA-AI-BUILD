@@ -149,7 +149,7 @@ jobs:
         if: env.ANDROID_KEYSTORE_BASE64 != '' && env.ANDROID_KEYSTORE_PASSWORD != '' && env.ANDROID_KEY_ALIAS != '' && env.ANDROID_KEY_PASSWORD != ''
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: one-brain-${{ hashFiles('desktop/**') }}
+          tag_name: one-brain-${{ github.sha }}
           name: "ONE BRAIN Multi-platform Release"
           target_commitish: ${{ github.sha }}
           prerelease: false
@@ -161,7 +161,7 @@ jobs:
         if: env.ANDROID_KEYSTORE_BASE64 == '' || env.ANDROID_KEYSTORE_PASSWORD == '' || env.ANDROID_KEY_ALIAS == '' || env.ANDROID_KEY_PASSWORD == ''
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: one-brain-${{ hashFiles('desktop/**') }}
+          tag_name: one-brain-${{ github.sha }}
           name: "ONE BRAIN Multi-platform Release"
           target_commitish: ${{ github.sha }}
           prerelease: false
