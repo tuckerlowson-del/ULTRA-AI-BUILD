@@ -48,6 +48,7 @@ jobs:
       - name: Publish macOS installers to the shared multi-platform release
         uses: softprops/action-gh-release@v2
         with:
+          token: ${{ secrets.GH_RELEASE_TOKEN }}
           tag_name: one-brain-latest
           name: "ONE BRAIN Multi-platform Release"
           target_commitish: ${{ github.sha }}
