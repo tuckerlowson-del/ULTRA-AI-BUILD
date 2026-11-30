@@ -20,7 +20,7 @@ jobs:
     runs-on: windows-latest
     env:
       VITE_BUILD_NUMBER: ${{ github.run_number }}
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GH_RELEASE_TOKEN }}
     defaults:
       run:
         working-directory: desktop
@@ -56,6 +56,7 @@ jobs:
       - name: Publish Windows installer to the shared multi-platform release
         uses: softprops/action-gh-release@v2
         with:
+          token: ${{ secrets.GH_RELEASE_TOKEN }}
           tag_name: one-brain-latest
           name: "ONE BRAIN Multi-platform Release"
           target_commitish: ${{ github.sha }}
